@@ -83,3 +83,8 @@ int shouldArchive(const Event buffer[], int count, int capacity)
         return 1;
     return minutesBetween(buffer[0], buffer[count - 1]) >= PERIOD_MINUTES; // Прошло 30 минут или буфер заполнен полностью
 }
+// Дубликаты: совпадают все поля, кроме времени
+int isDuplicate(Event a, Event b)
+{
+    return a.node == b.node && a.cpu == b.cpu && a.ram == b.ram;
+}
