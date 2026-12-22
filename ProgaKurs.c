@@ -37,3 +37,18 @@ int parseEvent(const char* line, Event* event)
     *event = e;
     return 1;
 }
+// Чтение строки: 1 прочитана, 0 конец ввода, 1 слишком длинная
+int readLine(FILE* in, char* line, int size)
+{
+    if (fgets(line, size, in) == NULL)
+        return 0;
+    if (strchr(line, '\n') == NULL) {
+        int c = fgetc(in);
+        if (c != EOF) {             // строка не поместилась целиком 
+            while (c != '\n' && c != EOF)
+                c = fgetc(in);
+            return -1;
+        }
+    }
+    return 1;
+}
