@@ -65,3 +65,12 @@ int addEvent(Event buffer[], int* count, int capacity, Event event)
     buffer[(*count)++] = event;
     return 1;
 }
+// Сколько минут прошло от first до last (с переходом через сутки)
+int minutesBetween(Event first, Event last)
+{
+    int diff = (last.h * 60 + last.m) - (first.h * 60 + first.m);
+
+    if (diff < 0)
+        diff += 24 * 60;
+    return diff;
+}
