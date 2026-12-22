@@ -22,3 +22,18 @@ int isValidEvent(const Event* e)
         e->cpu >= 0 && e->cpu <= 100 &&
         e->ram >= 0 && e->ram <= 100;
 }
+// Разбор строки "час:минута узел CPU RAM". Возвращает 1 при успехе. 
+int parseEvent(const char* line, Event* event)
+{
+    Event e;
+    char tail;  
+
+    if (sscanf(line, "%d:%d %d %d %d %c", &e.h, &e.m,
+        &e.node, &e.cpu, &e.ram, &tail) != 5)
+        return 0;
+    if (!isValidEvent(&e))
+        return 0;
+
+    *event = e;
+    return 1;
+}
