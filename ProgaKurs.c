@@ -52,8 +52,16 @@ int readLine(FILE* in, char* line, int size)
     }
     return 1;
 }
-// Возвращает 1, если в строке только пробельные символы.
+// возвращает 1, если в строке только пробельные символы
 int isBlank(const char* line)
 {
     return line[strspn(line, " \t\r\n")] == '\0';
+}
+// добавление записи в буфер. Возвращает 0, если места нет
+int addEvent(Event buffer[], int* count, int capacity, Event event)
+{
+    if (*count >= capacity)
+        return 0;
+    buffer[(*count)++] = event;
+    return 1;
 }
