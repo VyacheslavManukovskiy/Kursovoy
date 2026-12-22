@@ -13,3 +13,12 @@ typedef struct {
     int cpu;    // загрузка процессора
     int ram;    // загрузка памяти
 } Event;
+// Проверка допустимости значений всех полей. 
+int isValidEvent(const Event* e)
+{
+    return e->h >= 0 && e->h <= 23 &&
+        e->m >= 0 && e->m <= 59 &&
+        e->node >= 0 && e->node <= 99 &&
+        e->cpu >= 0 && e->cpu <= 100 &&
+        e->ram >= 0 && e->ram <= 100;
+}
