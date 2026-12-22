@@ -52,3 +52,8 @@ int readLine(FILE* in, char* line, int size)
     }
     return 1;
 }
+// Возвращает 1, если в строке только пробельные символы.
+int isBlank(const char* line)
+{
+    return line[strspn(line, " \t\r\n")] == '\0';
+}
