@@ -88,3 +88,19 @@ int isDuplicate(Event a, Event b)
 {
     return a.node == b.node && a.cpu == b.cpu && a.ram == b.ram;
 }
+// Копирует в result записи без дубликатов (остаётся первая из них).
+   Исходный буфер не меняется. Возвращает число записей в result.
+int filterDuplicates(const Event buffer[], int count, Event result[])
+{
+    int resultCount = 0;
+
+    for (int i = 0; i < count; i++) {
+        int found = 0;
+
+        for (int j = 0; j < resultCount && !found; j++)
+            found = isDuplicate(buffer[i], result[j]);
+        if (!found)
+            result[resultCount++] = buffer[i];
+    }
+    return resultCount;
+}
