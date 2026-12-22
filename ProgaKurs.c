@@ -1,6 +1,7 @@
-﻿#include <stdio.h>
+﻿#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
 #include <string.h>
-
+#include <locale.h>
 #define MAX_EVENTS 100      // размер оперативного буфера 
 #define LINE_SIZE 128       // максимальная длина строки 
 #define PERIOD_MINUTES 30   // регламент архивации 
@@ -13,7 +14,7 @@ typedef struct {
     int cpu;    // загрузка процессора
     int ram;    // загрузка памяти
 } Event;
-// Проверка допустимости значений всех полей. 
+// Проверка допустимости значений всех полей 
 int isValidEvent(const Event* e)
 {
     return e->h >= 0 && e->h <= 23 &&
@@ -22,7 +23,7 @@ int isValidEvent(const Event* e)
         e->cpu >= 0 && e->cpu <= 100 &&
         e->ram >= 0 && e->ram <= 100;
 }
-// Разбор строки "час:минута узел CPU RAM". Возвращает 1 при успехе. 
+// Разбор строки "час:минута узел CPU RAM". Возвращает 1 при успехе 
 int parseEvent(const char* line, Event* event)
 {
     Event e;
@@ -37,7 +38,7 @@ int parseEvent(const char* line, Event* event)
     *event = e;
     return 1;
 }
-// Чтение строки: 1 прочитана, 0 конец ввода, 1 слишком длинная
+// Чтение строки : 1 прочитна, 0 конец ввода, 1 слишком длинная
 int readLine(FILE* in, char* line, int size)
 {
     if (fgets(line, size, in) == NULL)
@@ -89,7 +90,6 @@ int isDuplicate(Event a, Event b)
     return a.node == b.node && a.cpu == b.cpu && a.ram == b.ram;
 }
 // Копирует в result записи без дубликатов (остаётся первая из них).
-   Исходный буфер не меняется. Возвращает число записей в result.
 int filterDuplicates(const Event buffer[], int count, Event result[])
 {
     int resultCount = 0;
@@ -105,18 +105,18 @@ int filterDuplicates(const Event buffer[], int count, Event result[])
     return resultCount;
 }
    // Запись в архив. 
-   int writeArchive(FILE* out, const Event events[], int count)
+   int writeArchive(FILE* out, const Event events[], int count) // Возвращает число записей или -1 при ошибке
    {
        for (int i = 0; i < count; i++) {
            const Event* e = &events[i];
 
            if (fprintf(out, "%02d:%02d %02d %d %d\n",
                e->h, e->m, e->node, e->cpu, e->ram) < 0)
-               return -1;  // Возвращает число записей или -1 при ошибке
+               return -1;  
        }
        return fflush(out) == 0 ? count : -1;
    }
-   // Фильтрация и запись в архив
+   // Фильтраця и запись в архив
    int processBuffer(FILE* out, const Event buffer[], int count)
    {
        Event archive[MAX_EVENTS];
@@ -124,3 +124,84 @@ int filterDuplicates(const Event buffer[], int count, Event result[])
 
        return writeArchive(out, archive, archiveCount);
    }
+       int main(int argc, char* argv[])
+       {
+           setlocale(LC_ALL, "Russian");
+           const char* outName = argc > 2 ? argv[2] : "archive.txt"; // имя файла архива
+           FILE* in = stdin;           // откуда читать
+           FILE* out;                  // файл архива
+           char line[LINE_SIZE];       // текущая строка сообщения
+           Event buffer[MAX_EVENTS];   // оперативный буфер событий
+
+           int count = 0, periods = 0, status;            // записи в буфере, номер периода, результат чтения строки
+           int received = 0, duplicates = 0, written = 0, invalid = 0; // счётчики 
+
+           if (argc > 1) {            // если указан входной файл, читаем из него 
+               in = fopen(argv[1], "r");       // открыть для чтения
+               if (in == NULL) {               // файл не открылся 
+                   perror(argv[1]);            // причина
+                   return 1;                 
+               }
+           }
+
+           out = fopen(outName, "w");          // открыть для записи
+           if (out == NULL) {                  // архив не открылся 
+               perror(outName);
+               if (in != stdin)
+                   fclose(in);                 
+               return 1;
+           }
+           do {            // цикл выполняется, пока есть что читать 
+               status = readLine(in, line, sizeof line);   // чтение строки
+               if (status != 0) {                          // ввод не завершён
+                   Event event;                            
+
+                   if (status > 0 && isBlank(line))
+                       continue;                           
+
+                   /* строка слишком длинная или в неверном формате */
+                   if (status < 0 || !parseEvent(line, &event)) {
+                       invalid++;                          // считывание ошибки
+                       fprintf(stderr, "Ошибка формата: строка пропущена\n");
+                       continue;                           
+                   }
+
+                   if (!addEvent(buffer, &count, MAX_EVENTS, event)) {    // установка события в буфер
+                       fprintf(stderr, "Буфер переполнен\n");
+                       return 1;
+                   }
+                   received++;                             // принятое сообщение
+                   if (!shouldArchive(buffer, count, MAX_EVENTS))
+                       continue;
+               }
+
+               // выполнен регламент или закончился ввод 
+               if (count > 0) {                            // буфер не пуст 
+                   int saved = processBuffer(out, buffer, count); // убрать дубликаты и записать в архив 
+                   if (saved < 0) { 
+                       perror(outName); // ошибка записи 
+                       return 1;
+                   }
+                   // текущий период
+                   printf("Период %d: в буфере %d, дубликатов %d, в архив %d\n",
+                       ++periods, count, count - saved, saved);
+                   duplicates += count - saved;            // общее число дубликатов 
+                   written += saved;                       // всего записано 
+                   count = 0;                             
+               }
+           } while (status != 0);      // конец ввода при 0
+
+           // итого
+           printf("\nПолучено сообщений:   %d\n", received);
+           printf("Отброшено дубликатов:   %d\n", duplicates);
+           printf("Записано в архив:       %d\n", written);
+           printf("Ошибочных строк:        %d\n", invalid);
+
+           if (in != stdin)
+               fclose(in);                 
+           if (fclose(out) != 0) {             
+               perror(outName);
+               return 1;
+           }
+           return 0;                
+       }
