@@ -104,3 +104,15 @@ int filterDuplicates(const Event buffer[], int count, Event result[])
     }
     return resultCount;
 }
+   // Запись в архив. 
+   int writeArchive(FILE* out, const Event events[], int count)
+   {
+       for (int i = 0; i < count; i++) {
+           const Event* e = &events[i];
+
+           if (fprintf(out, "%02d:%02d %02d %d %d\n",
+               e->h, e->m, e->node, e->cpu, e->ram) < 0)
+               return -1;  // Возвращает число записей или -1 при ошибке
+       }
+       return fflush(out) == 0 ? count : -1;
+   }
