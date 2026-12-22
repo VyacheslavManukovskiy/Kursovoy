@@ -116,3 +116,11 @@ int filterDuplicates(const Event buffer[], int count, Event result[])
        }
        return fflush(out) == 0 ? count : -1;
    }
+   // Фильтрация и запись в архив
+   int processBuffer(FILE* out, const Event buffer[], int count)
+   {
+       Event archive[MAX_EVENTS];
+       int archiveCount = filterDuplicates(buffer, count, archive);
+
+       return writeArchive(out, archive, archiveCount);
+   }
