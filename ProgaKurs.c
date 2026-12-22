@@ -74,3 +74,12 @@ int minutesBetween(Event first, Event last)
         diff += 24 * 60;
     return diff;
 }
+// Пора ли архивировать.
+int shouldArchive(const Event buffer[], int count, int capacity)
+{
+    if (count == 0)
+        return 0;
+    if (count >= capacity) 
+        return 1;
+    return minutesBetween(buffer[0], buffer[count - 1]) >= PERIOD_MINUTES; // Прошло 30 минут или буфер заполнен полностью
+}
