@@ -38,7 +38,7 @@ int parseEvent(const char* line, Event* event)
     *event = e;
     return 1;
 }
-// Чтение строки : 1 прочитна, 0 конец ввода, 1 слишком длинная
+// Чтение строки : 1 прочитана, 0 конец ввода, 1 слишком длинная
 int readLine(FILE* in, char* line, int size)
 {
     if (fgets(line, size, in) == NULL)
@@ -155,6 +155,7 @@ int filterDuplicates(const Event buffer[], int count, Event result[])
                printf("Введите сообщения в формате: час:минута узел CPU RAM\n");
                printf("Например: 14:02 05 46 72\n");
                printf("Час 0-23, минута 0-59, узел 0-99, CPU и RAM 0-100\n");
+               printf("Чтобы закончить ввод с клавиатуры, нажмите Ctrl+Z, затем Enter");
            }
            do {            // цикл выполняется, пока есть что читать 
                status = readLine(in, line, sizeof line);   // чтение строки
