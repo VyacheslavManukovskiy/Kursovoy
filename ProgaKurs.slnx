@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ProgaKurs.vcxproj" />
+  <Project Path="ProgaKurs.vcxproj" Id="e756cc37-1d73-4c94-967f-0473321e4cc7" />
 </Solution>

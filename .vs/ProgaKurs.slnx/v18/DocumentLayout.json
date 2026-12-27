@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\dexst\\Desktop\\ProgaKurs\\",
+  "WorkspaceRootPath": "C:\\Users\\dexst\\Videos\\ProgaKurs\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E756CC37-1D73-4C94-967F-0473321E4CC7}|ProgaKurs.vcxproj|C:\\Users\\dexst\\Desktop\\ProgaKurs\\ProgaKurs.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{E756CC37-1D73-4C94-967F-0473321E4CC7}|ProgaKurs.vcxproj|C:\\Users\\dexst\\Videos\\ProgaKurs\\ProgaKurs.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{E756CC37-1D73-4C94-967F-0473321E4CC7}|ProgaKurs.vcxproj|solutionrelative:ProgaKurs.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -24,11 +24,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "ProgaKurs.c",
-              "DocumentMoniker": "C:\\Users\\dexst\\Desktop\\ProgaKurs\\ProgaKurs.c",
+              "DocumentMoniker": "C:\\Users\\dexst\\Videos\\ProgaKurs\\ProgaKurs.c",
               "RelativeDocumentMoniker": "ProgaKurs.c",
-              "ToolTip": "C:\\Users\\dexst\\Desktop\\ProgaKurs\\ProgaKurs.c",
+              "ToolTip": "C:\\Users\\dexst\\Videos\\ProgaKurs\\ProgaKurs.c",
               "RelativeToolTip": "ProgaKurs.c",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAswJ0AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-22T17:30:01.686Z",
               "EditorCaption": "",

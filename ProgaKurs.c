@@ -144,12 +144,17 @@ int filterDuplicates(const Event buffer[], int count, Event result[])
                }
            }
 
-           out = fopen(outName, "w");          // открыть для записи
+           out = fopen(outName, "a");          // открыть для дозаписи
            if (out == NULL) {                  // архив не открылся 
                perror(outName);
                if (in != stdin)
                    fclose(in);                 
                return 1;
+           }
+           if (in == stdin) {      
+               printf("Введите сообщения в формате: час:минута узел CPU RAM\n");
+               printf("Например: 14:02 05 46 72\n");
+               printf("Час 0-23, минута 0-59, узел 0-99, CPU и RAM 0-100\n");
            }
            do {            // цикл выполняется, пока есть что читать 
                status = readLine(in, line, sizeof line);   // чтение строки
